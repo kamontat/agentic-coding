@@ -1,0 +1,8 @@
+[tools]
+"aqua:anthropics/claude-code" = "2.1.19"
+"npm:@github/copilot" = "0.0.394"
+"npm:@google/gemini-cli" = "0.25.2"
+"npm:@openai/codex" = "0.91.0"
+
+[settings.aqua]
+baked_registry = false ## For claude-code, it not mirror to mise registry yet
