@@ -6,47 +6,53 @@ Update documentation and create git commit.
 
 None required by default. This phase uses context from the conversation and git state.
 
-**Before proceeding:** Check if user provided any of the following:
-- Custom commit message → Use it instead of generating one
-- Specific files to include/exclude → Respect these constraints
-- Request to skip documentation updates → Skip doc updates
-- Request to push to remote → Include push after commit
+The user may optionally provide:
+- Custom commit message
+- Specific files to include/exclude
+- Request to skip documentation updates
+- Request to push to remote
 
-If user input conflicts with best practices (e.g., committing sensitive data), warn them before proceeding.
+## Prerequisites
+
+Before proceeding, verify the following:
+
+1. Review git status to understand current changes
+2. If user input conflicts with best practices (e.g., committing sensitive data), warn before proceeding
+3. Ensure all tests pass before committing
 
 ## Instructions
 
-1. **Read all memory files** in `.agentic/memories/` directory
-2. **Review all changes** made during this session
+1. **Read Context**
+   - Read all memory files in `.agentic/memories/`
+
+2. **Review Changes**
    - Run `git status` to see modified files
    - Run `git diff` to understand all modifications
-3. **Identify documentation updates** needed:
-   - README.md - If public API or usage changed
-   - docs/ - If detailed documentation needs updates
-   - CHANGELOG.md - If project maintains a changelog
-   - Other documentation files as appropriate
-4. **Update documentation** with clear, concise content
-5. **Stage changes** selectively (avoid staging unrelated files)
-6. **Create git commit** with a descriptive message
+
+3. **Identify Documentation Updates**
+   - Determine which docs need updates based on changes made
+
+4. **Update Documentation**
+   - Update relevant documentation files
+
+5. **Stage Changes**
+   - Stage files selectively (avoid staging unrelated files)
+
+6. **Create Commit**
+   - Write descriptive commit message
+   - Include co-author attribution
 
 ## Documentation Guidelines
 
-### When to Update README.md
+### When to Update
 
-- New features that affect how users interact with the project
-- Changed installation or setup steps
-- New or modified CLI commands or API endpoints
-- Changed configuration options
-- New dependencies that users need to install
+| Update | When |
+|--------|------|
+| README.md | Public API or usage changed, installation steps changed, CLI commands changed, configuration options changed, new dependencies |
+| docs/ | Detailed API changes, new guides needed, architecture affected, configuration reference |
+| CHANGELOG.md | If project maintains a changelog |
 
-### When to Update docs/
-
-- Detailed API documentation changes
-- New guides or tutorials needed
-- Architecture documentation affected
-- Configuration reference updates
-
-### When NOT to Update Documentation
+### When NOT to Update
 
 - Internal refactoring with no external impact
 - Bug fixes that don't change expected behavior
@@ -55,12 +61,14 @@ If user input conflicts with best practices (e.g., committing sensitive data), w
 
 ## Commit Message Format
 
-Follow conventional commits if the project uses them, otherwise use clear descriptive messages:
+Follow conventional commits if the project uses them:
 
 ```
 <type>: <short summary>
 
 <optional body explaining what and why>
+
+Proposal: <proposal-name>
 
 Co-Authored-By: Claude <noreply@anthropic.com>
 ```
@@ -83,13 +91,13 @@ Co-Authored-By: Claude <noreply@anthropic.com>
 
 ## Pre-Commit Checklist
 
-Before committing, verify:
-
-- [ ] All tests pass
-- [ ] No unintended files are staged
-- [ ] Commit message accurately describes changes
-- [ ] Documentation reflects current behavior
-- [ ] No sensitive data (keys, passwords) in commit
+| Check | Requirement |
+|-------|-------------|
+| Tests | All tests pass |
+| Staged files | No unintended files staged |
+| Commit message | Accurately describes changes |
+| Documentation | Reflects current behavior |
+| Security | No sensitive data (keys, passwords) in commit |
 
 ## Output
 
