@@ -50,18 +50,14 @@ Before proceeding, verify the following:
 
 ### Scope Check
 
-| Feedback Type | Action |
-|---------------|--------|
-| Within original proposal | Proceed with changes |
-| Beyond original scope | Suggest creating a new proposal |
+- **Within original proposal** → Proceed with changes
+- **Beyond original scope** → Suggest creating a new proposal
 
 ### Impact Assessment
 
-| Impact | Updates Required |
-|--------|-----------------|
-| Code only | Implementation |
-| Tests affected | Implementation + Tests |
-| Requirements changed | Implementation + Tests + Proposal files |
+- **Code only** → Update implementation
+- **Tests affected** → Update implementation + tests
+- **Requirements changed** → Update implementation + tests + proposal files
 
 ### Dependency Check
 

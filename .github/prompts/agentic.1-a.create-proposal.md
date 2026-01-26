@@ -38,13 +38,11 @@ Before proceeding, verify the following:
 
 Templates use Handlebars syntax:
 
-| Syntax | Description |
-|--------|-------------|
-| `{{variable}}` | Replace with value |
-| `{{#each array}}...{{/each}}` | Loop over items |
-| `{{this}}` | Current item in loop |
-| `{{@index}}` | Current index (0-based) |
-| `{{property}}` | Access object property |
+- `{{variable}}` - Replace with value
+- `{{#each array}}...{{/each}}` - Loop over items
+- `{{this}}` - Current item in loop
+- `{{@index}}` - Current index (0-based)
+- `{{property}}` - Access object property
 
 Write fully rendered markdown. No raw Handlebars syntax in output files.
 
@@ -52,45 +50,49 @@ Write fully rendered markdown. No raw Handlebars syntax in output files.
 
 ### proposal.md.hbs
 
-| Variable | Type | Required | Description |
-|----------|------|----------|-------------|
-| `name` | string | Yes | Proposal name, dash-separated |
-| `objective` | string | Yes | One-sentence goal statement |
-| `description` | string | Yes | User-focused explanation (non-technical) |
-| `criteria` | string[] | Yes | Measurable acceptance criteria |
-| `out_of_scope` | string | No | What this proposal will NOT do |
-| `references` | object[] | No | Links with `title` and `url` |
+Required:
+- `name` (string) - Proposal name, dash-separated
+- `objective` (string) - One-sentence goal statement
+- `description` (string) - User-focused explanation (non-technical)
+- `criteria` (string[]) - Measurable acceptance criteria
+
+Optional:
+- `out_of_scope` (string) - What this proposal will NOT do
+- `references` (object[]) - Links with `title` and `url`
 
 ### tasks.md.hbs
 
-| Variable | Type | Required | Description |
-|----------|------|----------|-------------|
-| `name` | string | Yes | Same as proposal.md |
-| `prerequisites` | string[] | No | Pre-conditions to verify |
-| `steps` | object[] | Yes | Steps with `title`, `description`, `files`, `changes` |
-| `verification` | string[] | Yes | Final checks |
+Required:
+- `name` (string) - Same as proposal.md
+- `steps` (object[]) - Steps with `title`, `description`, `files`, `changes`
+- `verification` (string[]) - Final checks
+
+Optional:
+- `prerequisites` (string[]) - Pre-conditions to verify
 
 ### tests.md.hbs
 
-| Variable | Type | Required | Description |
-|----------|------|----------|-------------|
-| `name` | string | Yes | Same as proposal.md |
-| `unit_tests` | string[] | No | Function/component tests |
-| `integration_tests` | string[] | No | Component interaction tests |
-| `e2e_tests` | string[] | No | Full flow tests |
-| `manual_tests` | string[] | No | Manual verification steps |
-| `edge_cases` | string[] | No | Boundary conditions |
-| `commands` | object[] | No | Commands with `description` and `command` |
+Required:
+- `name` (string) - Same as proposal.md
+
+Optional:
+- `unit_tests` (string[]) - Function/component tests
+- `integration_tests` (string[]) - Component interaction tests
+- `e2e_tests` (string[]) - Full flow tests
+- `manual_tests` (string[]) - Manual verification steps
+- `edge_cases` (string[]) - Boundary conditions
+- `commands` (object[]) - Commands with `description` and `command`
 
 ### specs.md.hbs
 
-| Variable | Type | Required | Description |
-|----------|------|----------|-------------|
-| `name` | string | Yes | Same as proposal.md |
-| `modified_specs` | object[] | No | Specs with `name`, `slug`, `change_type`, `description` |
-| `new_specs` | object[] | No | New specs with `name`, `purpose` |
-| `deprecated_specs` | object[] | No | Specs with `name`, `reason`, `replacement` |
-| `no_changes` | object[] | No | Unaffected specs with `name`, `reason` |
+Required:
+- `name` (string) - Same as proposal.md
+
+Optional:
+- `modified_specs` (object[]) - Specs with `name`, `slug`, `change_type`, `description`
+- `new_specs` (object[]) - New specs with `name`, `purpose`
+- `deprecated_specs` (object[]) - Specs with `name`, `reason`, `replacement`
+- `no_changes` (object[]) - Unaffected specs with `name`, `reason`
 
 ## Output
 

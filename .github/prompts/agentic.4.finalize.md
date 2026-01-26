@@ -46,11 +46,9 @@ Before proceeding, verify the following:
 
 ### When to Update
 
-| Update | When |
-|--------|------|
-| README.md | Public API or usage changed, installation steps changed, CLI commands changed, configuration options changed, new dependencies |
-| docs/ | Detailed API changes, new guides needed, architecture affected, configuration reference |
-| CHANGELOG.md | If project maintains a changelog |
+- **README.md** - Public API or usage changed, installation steps changed, CLI commands changed, configuration options changed, new dependencies
+- **docs/** - Detailed API changes, new guides needed, architecture affected, configuration reference
+- **CHANGELOG.md** - If project maintains a changelog
 
 ### When NOT to Update
 
@@ -91,13 +89,13 @@ Co-Authored-By: Claude <noreply@anthropic.com>
 
 ## Pre-Commit Checklist
 
-| Check | Requirement |
-|-------|-------------|
-| Tests | All tests pass |
-| Staged files | No unintended files staged |
-| Commit message | Accurately describes changes |
-| Documentation | Reflects current behavior |
-| Security | No sensitive data (keys, passwords) in commit |
+Before committing, verify:
+
+- **Tests** - All tests pass
+- **Staged files** - No unintended files staged
+- **Commit message** - Accurately describes changes
+- **Documentation** - Reflects current behavior
+- **Security** - No sensitive data (keys, passwords) in commit
 
 ## Output
 

@@ -32,20 +32,22 @@ Use the following commands (GitHub Copilot slash commands):
 |-------|---------|-------------|
 | 0 | `/agentic.0.initiate` | Initialize agentic coding framework |
 | 1a | `/agentic.1-a.create-proposal <text>` | Create a new proposal |
-| 1b | `/agentic.1-b.revise-proposal <text>` | Revise proposal until approved |
+| 1b | `/agentic.1-b.revise-proposal <text>` | Revise proposal until approved *(optional)* |
 | 2a | `/agentic.2-a.prototype [proposal]` | Implement minimum viable code |
-| 2b | `/agentic.2-b.refine <text>` | Iterate on the implementation |
+| 2b | `/agentic.2-b.refine <text>` | Iterate on the implementation *(optional)* |
 | 3 | `/agentic.3.archive` | Archive proposal and update specs |
 | 4 | `/agentic.4.finalize` | Update docs and commit |
+
+**Note:** Phases 1b and 2b are optional. Skip them if the result from 1a or 2a already meets expectations.
 
 ### Workflow Diagram
 
 ```
 0. Initiate
      ↓
-1a. Create Proposal → 1b. Revise Proposal (loop until approved)
+1a. Create Proposal → [1b. Revise Proposal] (optional, loop until approved)
      ↓
-2a. Prototype → 2b. Refine (loop until done)
+2a. Prototype → [2b. Refine] (optional, loop until done)
      ↓
 3. Archive
      ↓

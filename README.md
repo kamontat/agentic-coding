@@ -52,19 +52,21 @@ We are trying to create agentic-coding framework that just works.
     - find short name for the proposal
     - create proposal directory based on user argument (`.agentic/changes/<name>`)
     - filling necessary information by using changes template directory as base
-2. Use `agentic.1-b.revise-proposal <text>` (called `Revise Proposal phase`)
+2. Use `agentic.1-b.revise-proposal <text>` (called `Revise Proposal phase`) **[Optional]**
     - update proposal files based on user feedback
     - iterate until proposal meets expectations
     - no code implementation in this phase
+    - *Skip if proposal from 1-a already meets expectations*
 3. Use `agentic.2-a.prototype [proposal]` (called `Prototype phase`)
     - read task from proposal
     - create minimum working code that match proposal
     - create unit-test and/or e2e-test (if applicable)
     - validate the result match expectation from proposal
-4. Use `agentic.2-b.refine <text>` (called `Refine phase`)
+4. Use `agentic.2-b.refine <text>` (called `Refine phase`) **[Optional]**
     - update the code based on user argument
     - update the test based on user argument
     - update the proposal based on user argument
+    - *Skip if implementation from 2-a already meets expectations*
 5. Use `agentic.3.archive` (called `Archive phase`)
     - update affacted spec requirement (if applicable)
     - update affacted spec changelog
@@ -88,19 +90,23 @@ sequenceDiagram
     D->>A: /agentic.1-a.create-proposal <text>
     A->>M: create file/folder
     D-->>M: review
-    loop until proposal meets expectation
-        D->>A: /agentic.1-b.revise-proposal <text>
-        A->>M: update proposal files
-        D-->>M: review
+    opt if proposal needs revision
+        loop until proposal meets expectation
+            D->>A: /agentic.1-b.revise-proposal <text>
+            A->>M: update proposal files
+            D-->>M: review
+        end
     end
 
     D->>A: /agentic.2-a.prototype [proposal]
     A->>M: implement mvp code
     D-->>M: check the result
-    loop until met expectation
-        D->>A: /agentic.2-b.refine <text>
-        A->>M: implement more
-        D-->>M: check the result
+    opt if implementation needs refinement
+        loop until met expectation
+            D->>A: /agentic.2-b.refine <text>
+            A->>M: implement more
+            D-->>M: check the result
+        end
     end
 
     D->>A: /agentic.3.archive [proposal]
@@ -129,10 +135,12 @@ sequenceDiagram
         T->>A: /agentic.1-a.create-proposal <text>
         A->>M: create file/folder
         T-->>M: review
-        loop until proposal meets expectation
-            T->>A: /agentic.1-b.revise-proposal <text>
-            A->>M: update proposal files
-            T-->>M: review
+        opt if proposal needs revision
+            loop until proposal meets expectation
+                T->>A: /agentic.1-b.revise-proposal <text>
+                A->>M: update proposal files
+                T-->>M: review
+            end
         end
         destroy T
     end
@@ -141,10 +149,12 @@ sequenceDiagram
     D->>A: /agentic.2-a.prototype [proposal]
     A->>F: implement mvp code
     D-->>F: check the result
-    loop until met expectation
-        D->>A: /agentic.2-b.refine <text>
-        A->>F: implement more
-        D-->>F: check the result
+    opt if implementation needs refinement
+        loop until met expectation
+            D->>A: /agentic.2-b.refine <text>
+            A->>F: implement more
+            D-->>F: check the result
+        end
     end
 
     D->>A: /agentic.3.archive [proposal]

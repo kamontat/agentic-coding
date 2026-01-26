@@ -44,9 +44,9 @@ The file must include:
 - **Available Prompts** - List all prompts with when to use each:
   - `0.initiate` - Initialize framework
   - `1-a.create-proposal` - Create new proposal
-  - `1-b.revise-proposal` - Revise proposal until approved
+  - `1-b.revise-proposal` - Revise proposal until approved *(optional)*
   - `2-a.prototype` - Implement code
-  - `2-b.refine` - Iterate on implementation
+  - `2-b.refine` - Iterate on implementation *(optional)*
   - `3.archive` - Archive and update specs
   - `4.finalize` - Commit changes
 - **File Structure** - Purpose of `.agentic/` directory:
@@ -57,10 +57,11 @@ The file must include:
 - **Workflow** - Standard lifecycle:
   1. Initiate - Initialize context
   2. Create Proposal - Define a change
-  3. Revise Proposal - Iterate until approved (no code)
-  4. Prototype/Refine - Implement code
-  5. Archive - Update specs and cleanup
-  6. Finalize - Commit changes
+  3. Revise Proposal - Iterate until approved *(optional, skip if 1a meets expectations)*
+  4. Prototype - Implement code
+  5. Refine - Iterate on implementation *(optional, skip if 2a meets expectations)*
+  6. Archive - Update specs and cleanup
+  7. Finalize - Commit changes
 
 ## Output
 

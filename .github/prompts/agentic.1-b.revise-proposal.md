@@ -93,13 +93,11 @@ Common changes:
 
 After each revision, verify:
 
-| Check | Requirement |
-|-------|-------------|
-| Consistency | All files use the same proposal name |
-| Completeness | No placeholder text or TODOs remain |
-| Clarity | Requirements are specific and measurable |
-| Feasibility | Tasks are actionable and well-defined |
-| Testability | Each criterion has a corresponding test |
+- **Consistency** - All files use the same proposal name
+- **Completeness** - No placeholder text or TODOs remain
+- **Clarity** - Requirements are specific and measurable
+- **Feasibility** - Tasks are actionable and well-defined
+- **Testability** - Each criterion has a corresponding test
 
 ## Output
 

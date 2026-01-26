@@ -49,12 +49,10 @@ Before proceeding, verify the following:
 
 All items must pass before archiving:
 
-| Check | Requirement |
-|-------|-------------|
-| Acceptance criteria | All criteria in `proposal.md` are checked or marked satisfied |
-| Tests | All tests in `tests.md` pass (manual and automated) |
-| Tasks | All steps in `tasks.md` are marked complete `[x]` |
-| Review | Code has been reviewed (if applicable) |
+- **Acceptance criteria** - All criteria in `proposal.md` are checked or marked satisfied
+- **Tests** - All tests in `tests.md` pass (manual and automated)
+- **Tasks** - All steps in `tasks.md` are marked complete `[x]`
+- **Review** - Code has been reviewed (if applicable)
 
 ### Interpreting Checklists
 
@@ -101,20 +99,22 @@ For each spec in `new_specs`:
 
 ### spec.md.hbs
 
-| Variable | Type | Required | Description |
-|----------|------|----------|-------------|
-| `name` | string | Yes | Spec name |
-| `purpose` | string | Yes | One-sentence purpose |
-| `constraints` | string[] | No | Constraints or limitations |
-| `examples` | object[] | No | Examples with `language` and `code` |
-| `notes` | string | No | Additional notes |
+Required:
+- `name` (string) - Spec name
+- `purpose` (string) - One-sentence purpose
+
+Optional:
+- `constraints` (string[]) - Constraints or limitations
+- `examples` (object[]) - Examples with `language` and `code`
+- `notes` (string) - Additional notes
 
 ### changelog.md.hbs
 
-| Variable | Type | Required | Description |
-|----------|------|----------|-------------|
-| `name` | string | Yes | Spec name |
-| `versions` | object[] | No | Entries with `version`, `added`, `changed`, `deprecated`, `removed`, `fixed` |
+Required:
+- `name` (string) - Spec name
+
+Optional:
+- `versions` (object[]) - Entries with `version`, `added`, `changed`, `deprecated`, `removed`, `fixed`
 
 ## Output
 
