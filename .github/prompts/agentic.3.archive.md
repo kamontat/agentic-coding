@@ -6,60 +6,72 @@ Archive the completed proposal and update specifications.
 
 The user may provide: `[proposal]` - the name of the proposal to archive.
 
-**Before proceeding:**
-- If proposal name provided, verify it exists in `.agentic/changes/`
-- If not provided, list completed proposals and ask user which one to archive
-- Verify proposal completeness using proposal.md, tasks.md, and tests.md; all must pass
-- Do not archive incomplete proposals
+## Prerequisites
+
+Before proceeding, verify the following:
+
+1. If proposal name provided, verify it exists in `.agentic/changes/`
+2. If not provided, list completed proposals and ask user which one to archive
+3. Verify proposal contains all required files:
+   - `proposal.md`
+   - `tasks.md`
+   - `tests.md`
+   - `specs.md`
+4. Verify completion (see Completion Verification section)
+5. Do not archive incomplete proposals
 
 ## Instructions
 
-1. **Read all memory files** in `.agentic/memories/`
-2. **Read all spec templates** in `.agentic/templates/specs/`
-3. **Identify the proposal to archive** in `.agentic/changes/<proposal>/`
-4. **Verify completion** using proposal.md, tasks.md, tests.md
-5. **Read specs.md** to identify affected specifications
-6. **Update existing specs** in `.agentic/specs/`
-7. **Create new specs** if `new_specs` exist
-8. **Ask for confirmation** before deleting the proposal
-9. **Delete the proposal directory** from `.agentic/changes/`
+1. **Read Context**
+   - Read all memory files in `.agentic/memories/`
+   - Read all spec templates in `.agentic/templates/specs/`
 
-## Required Files in a Proposal
+2. **Identify Proposal**
+   - Locate proposal in `.agentic/changes/<proposal>/`
 
-The proposal directory must contain all of these:
+3. **Verify Completion**
+   - Check all criteria in Completion Verification section
 
-- `proposal.md`
-- `tasks.md`
-- `tests.md`
-- `specs.md`
+4. **Read specs.md**
+   - Identify affected specifications
 
-If any are missing, stop and ask the user how to proceed.
+5. **Update Existing Specs**
+   - For each spec in `modified_specs`, update `.agentic/specs/<slug>/`
+
+6. **Create New Specs**
+   - For each spec in `new_specs`, create `.agentic/specs/<slug>/`
+
+7. **Confirm and Delete**
+   - Ask for confirmation before deleting
+   - Delete the proposal directory from `.agentic/changes/`
 
 ## Completion Verification
 
-Before archiving, verify all of the following:
+All items must pass before archiving:
 
-- [ ] All acceptance criteria in proposal.md are checked off or explicitly marked satisfied
-- [ ] All tests in tests.md pass (manual and automated)
-- [ ] All steps in tasks.md are marked complete
-- [ ] Code has been reviewed (if applicable)
+| Check | Requirement |
+|-------|-------------|
+| Acceptance criteria | All criteria in `proposal.md` are checked or marked satisfied |
+| Tests | All tests in `tests.md` pass (manual and automated) |
+| Tasks | All steps in `tasks.md` are marked complete `[x]` |
+| Review | Code has been reviewed (if applicable) |
 
-If any item fails, do NOT archive. Report what is incomplete and stop.
+### Interpreting Checklists
 
-### How to Interpret Checklists
+- Complete: marked `[x]` or explicitly stated as done
+- N/A sections: treat as complete
+- Unclear: ask user for confirmation
 
-- A checkbox is complete only if it is marked `[x]` or explicitly stated as done.
-- If a section says "N/A", treat it as complete.
-- If completion is unclear, ask the user for confirmation.
+If any check fails, report what is incomplete and stop.
 
 ## Spec Update Guidelines
 
 ### Updating Existing Specs
 
-For each spec listed in `modified_specs`:
+For each spec in `modified_specs`:
 
 1. Navigate to `.agentic/specs/<slug>/spec.md`
-2. Update relevant sections based on `change_type`:
+2. Update based on `change_type`:
    - **Update** - Modify existing content
    - **Extend** - Add new sections or items
    - **Revise** - Rewrite sections significantly
@@ -77,36 +89,32 @@ For each spec listed in `modified_specs`:
 
 ### Creating New Specs
 
-For each spec listed in `new_specs`:
+For each spec in `new_specs`:
 
 1. Create directory `.agentic/specs/<slug>/`
 2. Process templates from `.agentic/templates/specs/`:
    - `spec.md.hbs` → `spec.md`
    - `changelog.md.hbs` → `changelog.md`
-3. Fill in initial content based on proposal
+3. Fill in content based on proposal
 
 ## Template Variables
 
 ### spec.md.hbs
 
-- `name` (string, required) - Spec name
-- `purpose` (string, required) - One-sentence purpose
-- `constraints` (string[], optional) - Constraints or limitations
-- `examples` (object[], optional) - Example entries with:
-  - `language` (string) - Code fence language
-  - `code` (string) - Example content
-- `notes` (string, optional) - Additional notes
+| Variable | Type | Required | Description |
+|----------|------|----------|-------------|
+| `name` | string | Yes | Spec name |
+| `purpose` | string | Yes | One-sentence purpose |
+| `constraints` | string[] | No | Constraints or limitations |
+| `examples` | object[] | No | Examples with `language` and `code` |
+| `notes` | string | No | Additional notes |
 
 ### changelog.md.hbs
 
-- `name` (string, required) - Spec name
-- `versions` (object[], optional) - Changelog entries with:
-  - `version` (string, required) - Entry label (e.g., proposal name)
-  - `added` (string[], optional)
-  - `changed` (string[], optional)
-  - `deprecated` (string[], optional)
-  - `removed` (string[], optional)
-  - `fixed` (string[], optional)
+| Variable | Type | Required | Description |
+|----------|------|----------|-------------|
+| `name` | string | Yes | Spec name |
+| `versions` | object[] | No | Entries with `version`, `added`, `changed`, `deprecated`, `removed`, `fixed` |
 
 ## Output
 
@@ -117,7 +125,7 @@ For each spec listed in `new_specs`:
 ## Rules
 
 - Verify all acceptance criteria are met before archiving
-- Preserve spec history in changelog.md
+- Preserve spec history in `changelog.md`
 - Use consistent formatting matching existing spec files
 - If specs don't exist yet, create them using templates
 - Ask for confirmation before deleting the proposal directory
