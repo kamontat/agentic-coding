@@ -6,55 +6,71 @@ Initialize the agentic coding environment for a new or existing repository.
 
 The user will provide: `<text>` indicating the desire to initialize the framework, and potentially a description of the project if it's new.
 
-**Before proceeding:** Analyze the repository state and user input. If the repository is empty and the user hasn't provided a description, ask for one.
+## Prerequisites
+
+Before proceeding, verify the following:
+
+1. Check if `.git` directory exists
+   - If not, stop and ask the user to initialize git first (or offer to do it)
+2. Check if `AGENTS.md` and `.agentic/memories/CONSTITUTION.md` already exist
+   - If they exist, stop and ask the user for confirmation to re-initialize
+   - Warn that this might overwrite existing documentation
+3. If repository is empty and user hasn't provided a description, ask for one
 
 ## Instructions
 
-1. **Validate Environment**
-   - Check if the `.git` directory exists. If not, **stop and ask the user** to initialize git first (or offer to do it).
-   - Check if `AGENTS.md` and `.agentic/memories/CONSTITUTION.md` already exist.
-   - If they exist, **stop and ask the user** for confirmation to re-initialize. Warn them that this might overwrite existing documentation.
+1. **Analyze the Repository**
+   - Read `README.md` and project configuration files (e.g., `package.json`, `Cargo.toml`, `requirements.txt`)
+   - Understand the project domain and structure
+   - If context is insufficient, ask the user for a brief project description
 
-2. **Analyze the Repository**
-   - Read `README.md` and project configuration files (e.g., `package.json`, `Cargo.toml`, `requirements.txt`) to understand the project domain.
-   - If the repository is empty or context is insufficient, **ask the user** for a brief description of the project and its goals.
+2. **Initiate Constitution**
+   - Check if `.agentic/memories/CONSTITUTION.md` exists
+   - If it exists, read and preserve its rules
+   - If it does not exist:
+     - Ask the user for coding style, language conventions, and hard constraints
+     - Create `.agentic/memories/CONSTITUTION.md` with these rules
 
-3. **Initiate Constitution**
-   - Check if `.agentic/memories/CONSTITUTION.md` exists.
-   - If it exists, read it to understand the project's core rules.
-   - If it does **not** exist:
-     - Ask the user for their preferred coding style, language-specific conventions, and any hard constraints.
-     - Create `.agentic/memories/CONSTITUTION.md` summarizing these rules.
-
-4. **Create AGENTS.md**
-   - Create (or overwrite) a file named `AGENTS.md` in the root directory.
-   - This file serves as the manual for the agentic framework in this specific repository.
-   - It must include the content described in the "AGENTS.md Content" section below.
+3. **Create AGENTS.md**
+   - Create (or overwrite) `AGENTS.md` in the repository root
+   - Include the content described in the AGENTS.md Content section below
 
 ## AGENTS.md Content
 
-The `AGENTS.md` file should contain the following structure and information:
+The file must include:
 
-- **Introduction**: Briefly explain that this repository uses an agentic workflow.
-- **Framework Usage**:
-  - Explain how to use the prompts located in `.github/prompts/`.
-  - List the available prompts (e.g., `Initiate`, `Proposal`, `Prototype`, `Refinement`, `Archive`, `Finalize`) and when to use them.
-- **File Structure**:
-  - Explain the purpose of the `.agentic/` directory:
-    - `memories/`: Long-term rules and context (CONSTITUTION).
-    - `changes/`: Active change requests (proposals, tasks, specs, tests).
-    - `specs/`: System specifications and changelogs.
-    - `templates/`: Handlebars templates for generating change artifacts.
-- **Workflow**:
-  - Describe the standard lifecycle:
-    1.  **Initiate**: Initialize context.
-    2.  **Proposal**: Define a change (creates files in `.agentic/changes/`).
-    3.  **Prototype/Refinement**: Implement code based on the proposal.
-    4.  **Finalize**: Merge changes and update specs/changelog.
-    5.  **Archive**: Move completed changes to archive.
+- **Introduction** - Explain that this repository uses an agentic workflow
+- **Framework Usage** - How to use prompts in `.github/prompts/`
+- **Available Prompts** - List all prompts with when to use each:
+  - `0.initiate` - Initialize framework
+  - `1-a.create-proposal` - Create new proposal
+  - `1-b.revise-proposal` - Revise proposal until approved
+  - `2-a.prototype` - Implement code
+  - `2-b.refine` - Iterate on implementation
+  - `3.archive` - Archive and update specs
+  - `4.finalize` - Commit changes
+- **File Structure** - Purpose of `.agentic/` directory:
+  - `memories/` - Long-term rules and context (CONSTITUTION)
+  - `changes/` - Active change requests (proposals, tasks, specs, tests)
+  - `specs/` - System specifications and changelogs
+  - `templates/` - Handlebars templates for generating artifacts
+- **Workflow** - Standard lifecycle:
+  1. Initiate - Initialize context
+  2. Create Proposal - Define a change
+  3. Revise Proposal - Iterate until approved (no code)
+  4. Prototype/Refine - Implement code
+  5. Archive - Update specs and cleanup
+  6. Finalize - Commit changes
+
+## Output
+
+- `.agentic/memories/CONSTITUTION.md` (created or preserved)
+- `AGENTS.md` in repository root
 
 ## Rules
 
-- Do not proceed with code changes in this phase; focus on setup and documentation.
-- Ensure `AGENTS.md` is formatted clearly with Markdown.
-- If `CONSTITUTION.md` needs to be created, ensure it is comprehensive enough to guide future coding tasks.
+- Do not proceed with code changes in this phase
+- Focus on setup and documentation only
+- Format `AGENTS.md` with clear Markdown
+- Make `CONSTITUTION.md` comprehensive enough to guide future tasks
+- Ask clarifying questions if project context is unclear
