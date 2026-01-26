@@ -48,24 +48,28 @@ We are trying to create agentic-coding framework that just works.
     - analyze repository
     - initiate constitution
     - create AGENTS.md
-1. Use `agentic.1.propose <text>` (called `Propose phase`)
+1. Use `agentic.1-a.create-proposal <text>` (called `Create Proposal phase`)
     - find short name for the proposal
-    - create proposal directory based on user argument ( `.agentic/changes/<name>`)
+    - create proposal directory based on user argument (`.agentic/changes/<name>`)
     - filling necessary information by using changes template directory as base
-2. Use `agentic.2-a.prototype [proposal]` (called `Prototype phase`)
+2. Use `agentic.1-b.revise-proposal <text>` (called `Revise Proposal phase`)
+    - update proposal files based on user feedback
+    - iterate until proposal meets expectations
+    - no code implementation in this phase
+3. Use `agentic.2-a.prototype [proposal]` (called `Prototype phase`)
     - read task from proposal
     - create minimum working code that match proposal
     - create unit-test and/or e2e-test (if applicable)
     - validate the result match expectation from proposal
-3. Use `agentic.2-b.refine <text>` (called `Refine phase`)
+4. Use `agentic.2-b.refine <text>` (called `Refine phase`)
     - update the code based on user argument
     - update the test based on user argument
     - update the proposal based on user argument
-4. Use `agentic.3.archive` (called `Archive phase`)
+5. Use `agentic.3.archive` (called `Archive phase`)
     - update affacted spec requirement (if applicable)
     - update affacted spec changelog
     - delete the proposal from change directory
-5. Use `agentic.4.finalize` (called `Finalize phase`)
+6. Use `agentic.4.finalize` (called `Finalize phase`)
     - update document (e.g. README.md, docs/)
     - read previous chat to create git commit
 
@@ -81,9 +85,14 @@ sequenceDiagram
     A->>M: init constitution/agents
     D-->>M: review
 
-    D->>A: /agentic.1.propose <text>
+    D->>A: /agentic.1-a.create-proposal <text>
     A->>M: create file/folder
     D-->>M: review
+    loop until proposal meets expectation
+        D->>A: /agentic.1-b.revise-proposal <text>
+        A->>M: update proposal files
+        D-->>M: review
+    end
 
     D->>A: /agentic.2-a.prototype [proposal]
     A->>M: implement mvp code
@@ -117,10 +126,15 @@ sequenceDiagram
     T-->>M: review
 
     loop all planned stories
-        T->>A: /agentic.1.propose <text>
+        T->>A: /agentic.1-a.create-proposal <text>
         A->>M: create file/folder
-        destroy T
         T-->>M: review
+        loop until proposal meets expectation
+            T->>A: /agentic.1-b.revise-proposal <text>
+            A->>M: update proposal files
+            T-->>M: review
+        end
+        destroy T
     end
 
     D-->>F: switch to feature branch
