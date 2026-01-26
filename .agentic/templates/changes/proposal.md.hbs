@@ -1,0 +1,24 @@
+# Proposal: {{name}}
+
+## Objective
+
+{{objective}}
+
+## Description
+
+{{description}}
+
+## Acceptance Criteria
+
+{{#each criteria}}
+- [ ] {{this}}
+{{/each}}
+
+## Out of Scope
+
+{{out_of_scope}}
+
+## Related
+
+- Specs: {{#each specs}}[{{name}}](../../specs/{{slug}}/spec.md){{#unless @last}}, {{/unless}}{{/each}}
+- Issues: {{#each issues}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}

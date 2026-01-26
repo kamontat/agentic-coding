@@ -1,0 +1,43 @@
+# Spec: {{name}}
+
+## Purpose
+
+{{purpose}}
+
+## Requirements
+
+### Functional Requirements
+
+{{#each functional_requirements}}
+- {{this}}
+{{/each}}
+
+### Non-Functional Requirements
+
+{{#each non_functional_requirements}}
+- {{this}}
+{{/each}}
+
+## Constraints
+
+{{#each constraints}}
+- {{this}}
+{{/each}}
+
+## Dependencies
+
+{{#each dependencies}}
+- [{{name}}](../{{slug}}/spec.md)
+{{/each}}
+
+## Examples
+
+{{#each examples}}
+```{{language}}
+{{code}}
+```
+{{/each}}
+
+## Notes
+
+{{notes}}

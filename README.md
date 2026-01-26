@@ -12,28 +12,28 @@ This is the document how to agentic coding.
 ```
 /                         <- Called **Root directory**
   .agentic/               <- Called **Agentic directory**
-    __changes__/          <- Called **Changes directory**
+    changes/              <- Called **Changes directory**
       <changes-name>/     <- Called **Proposal directory**
         proposal.md       <- Show objective, and what need to changes (no technical)
         tasks.md          <- Show technical steps to implement the proposal
         tests.md          <- Show how to test the changes once it implement
         specs.md          <- Show the affacted spec
-    __specs__/            <- Called **Canonical directory**
+    specs/                <- Called **Canonical directory**
       <spec-name>/        <- Called **Spec directory**
         spec.md           <- Show purpose and requirement of the spec
         changelog.md      <- Show the historic changes
-    __memories__/         <- Called **Memory directory**
+    memories/             <- Called **Memory directory**
       CONSTITUTION.md     <- Show set of rules must be always respect by AI
       <name>.md           <- Additional memory file when user ask to remember
-    __templates__/        <- Called **Template directory**
-      changes             <- Called **Changes template directory**
-        proposal.md.tmpl  <- Proposal template
-        tasks.md.tmpl     <- Tasks template
-        tests.md.tmpl     <- Tests template
-        specs.md.tmpl     <- Affacted spec templates
-      specs               <- Called **Canonical template directory**
-        spec.md.tmpl      <- Spec template
-        changelog.md.tmpl <- Spec changelog template
+    templates/            <- Called **Template directory**
+      changes/            <- Called **Changes template directory**
+        proposal.md.hbs   <- Proposal template
+        tasks.md.hbs      <- Tasks template
+        tests.md.hbs      <- Tests template
+        specs.md.hbs      <- Affacted spec templates
+      specs/              <- Called **Canonical template directory**
+        spec.md.hbs       <- Spec template
+        changelog.md.hbs  <- Spec changelog template
     README.md             <- Show explaination and introduction to agentic-coding mode
 ```
 
@@ -44,7 +44,7 @@ This is the document how to agentic coding.
 
 1. Use `agentic.1.proposal <text>` (called `Proposal phase`)
     - find short name for the proposal
-    - create proposal directory based on user argument ( `.agentic/__changes__/<name>`)
+    - create proposal directory based on user argument ( `.agentic/changes/<name>`)
     - filling necessary information by using changes template directory as base
 2. Use `agentic.2-a.prototype [proposal]` (called `Prototype phase`)
     - read task from proposal
