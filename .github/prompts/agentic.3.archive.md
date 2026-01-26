@@ -1,24 +1,24 @@
 # Archive Phase
 
-Archive the completed proposal and update specifications.
+Archive the completed plan and update specifications.
 
 ## User Input
 
-The user may provide: `[proposal]` - the name of the proposal to archive.
+The user may provide: `[plan]` - the name of the plan to archive.
 
 ## Prerequisites
 
 Before proceeding, verify the following:
 
-1. If proposal name provided, verify it exists in `.agentic/changes/`
-2. If not provided, list completed proposals and ask user which one to archive
-3. Verify proposal contains all required files:
+1. If plan name provided, verify it exists in `.agentic/changes/`
+2. If not provided, list completed plans and ask user which one to archive
+3. Verify plan contains all required files:
    - `proposal.md`
    - `tasks.md`
    - `tests.md`
    - `specs.md`
 4. Verify completion (see Completion Verification section)
-5. Do not archive incomplete proposals
+5. Do not archive incomplete plans
 
 ## Instructions
 
@@ -26,8 +26,8 @@ Before proceeding, verify the following:
    - Read all memory files in `.agentic/memories/`
    - Read all spec templates in `.agentic/templates/specs/`
 
-2. **Identify Proposal**
-   - Locate proposal in `.agentic/changes/<proposal>/`
+2. **Identify Plan**
+   - Locate plan in `.agentic/changes/<plan>/`
 
 3. **Verify Completion**
    - Check all criteria in Completion Verification section
@@ -43,7 +43,7 @@ Before proceeding, verify the following:
 
 7. **Confirm and Delete**
    - Ask for confirmation before deleting
-   - Delete the proposal directory from `.agentic/changes/`
+   - Delete the plan directory from `.agentic/changes/`
 
 ## Completion Verification
 
@@ -76,7 +76,7 @@ For each spec in `modified_specs`:
 3. Add changelog entry to `.agentic/specs/<slug>/changelog.md`:
 
 ```markdown
-## <proposal-name>
+## <plan-name>
 
 ### Changed
 - Description of what changed
@@ -93,7 +93,7 @@ For each spec in `new_specs`:
 2. Process templates from `.agentic/templates/specs/`:
    - `spec.md.hbs` → `spec.md`
    - `changelog.md.hbs` → `changelog.md`
-3. Fill in content based on proposal
+3. Fill in content based on plan
 
 ## Template Variables
 
@@ -120,7 +120,7 @@ Optional:
 
 - Updated spec files in `.agentic/specs/`
 - New spec directories if needed (with `spec.md` and `changelog.md`)
-- Deleted proposal directory from `.agentic/changes/`
+- Deleted plan directory from `.agentic/changes/`
 
 ## Rules
 
@@ -128,6 +128,6 @@ Optional:
 - Preserve spec history in `changelog.md`
 - Use consistent formatting matching existing spec files
 - If specs don't exist yet, create them using templates
-- Ask for confirmation before deleting the proposal directory
-- Never archive incomplete proposals
+- Ask for confirmation before deleting the plan directory
+- Never archive incomplete plans
 - Keep changelog entries concise but informative

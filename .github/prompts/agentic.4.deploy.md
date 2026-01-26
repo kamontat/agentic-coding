@@ -1,4 +1,4 @@
-# Finalize Phase
+# Deploy Phase
 
 Update documentation and create git commit.
 
@@ -66,7 +66,7 @@ Follow conventional commits if the project uses them:
 
 <optional body explaining what and why>
 
-Proposal: <proposal-name>
+Plan: <plan-name>
 
 Co-Authored-By: Claude <noreply@anthropic.com>
 ```
@@ -82,7 +82,7 @@ Implement login/register with JWT tokens.
 - Create login/register API endpoints
 - Add session management middleware
 
-Proposal: add-user-auth
+Plan: add-user-auth
 
 Co-Authored-By: Claude <noreply@anthropic.com>
 ```

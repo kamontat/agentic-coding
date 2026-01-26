@@ -15,9 +15,9 @@ We are trying to create agentic-coding framework that just works.
 /                         <- Called **Root directory**
   .agentic/               <- Called **Agentic directory**
     changes/              <- Called **Changes directory**
-      <changes-name>/     <- Called **Proposal directory**
+      <changes-name>/     <- Called **Plan directory**
         proposal.md       <- Show objective, and what need to changes (no technical)
-        tasks.md          <- Show technical steps to implement the proposal
+        tasks.md          <- Show technical steps to implement the plan
         tests.md          <- Show how to test the changes once it implement
         specs.md          <- Show the affacted spec
     specs/                <- Called **Canonical directory**
@@ -44,34 +44,34 @@ We are trying to create agentic-coding framework that just works.
 
 ## Workflow
 
-0. Use `agentic.0.initiate` (called `Initiate phase`)
+1. Use `agentic.0.initiate [text]` (called `Initiate phase`)
     - analyze repository
     - initiate constitution
     - create AGENTS.md
-1. Use `agentic.1-a.create-proposal <text>` (called `Create Proposal phase`)
-    - find short name for the proposal
-    - create proposal directory based on user argument (`.agentic/changes/<name>`)
+2. Use `agentic.1-a.create-plan <text>` (called `Create Plan phase`)
+    - find short name for the plan
+    - create plan directory based on user argument (`.agentic/changes/<name>`)
     - filling necessary information by using changes template directory as base
-2. Use `agentic.1-b.revise-proposal <text>` (called `Revise Proposal phase`) **[Optional]**
-    - update proposal files based on user feedback
-    - iterate until proposal meets expectations
+3. Use `agentic.1-b.refine-plan <text>` (called `Refine Plan phase`) **[Optional]**
+    - update plan files based on user feedback
+    - iterate until plan meets expectations
     - no code implementation in this phase
-    - *Skip if proposal from 1-a already meets expectations*
-3. Use `agentic.2-a.prototype [proposal]` (called `Prototype phase`)
-    - read task from proposal
-    - create minimum working code that match proposal
+    - *Skip if plan from 1-a already meets expectations*
+4. Use `agentic.2-a.build-app [plan]` (called `Build App phase`)
+    - read task from plan
+    - create minimum working code that match plan
     - create unit-test and/or e2e-test (if applicable)
-    - validate the result match expectation from proposal
-4. Use `agentic.2-b.refine <text>` (called `Refine phase`) **[Optional]**
+    - validate the result match expectation from plan
+5. Use `agentic.2-b.iterate-app <text>` (called `Iterate App phase`) **[Optional]**
     - update the code based on user argument
     - update the test based on user argument
-    - update the proposal based on user argument
+    - update the plan based on user argument
     - *Skip if implementation from 2-a already meets expectations*
-5. Use `agentic.3.archive` (called `Archive phase`)
+6. Use `agentic.3.archive [plan]` (called `Archive phase`)
     - update affacted spec requirement (if applicable)
     - update affacted spec changelog
-    - delete the proposal from change directory
-6. Use `agentic.4.finalize` (called `Finalize phase`)
+    - delete the plan from change directory
+7. Use `agentic.4.deploy` (called `Deploy phase`)
     - update document (e.g. README.md, docs/)
     - read previous chat to create git commit
 
@@ -83,37 +83,37 @@ sequenceDiagram
     participant M as branch/main
     actor A as AI
 
-    D->>A: /agentic.0.initiate
+    D->>A: /agentic.0.initiate [text]
     A->>M: init constitution/agents
     D-->>M: review
 
-    D->>A: /agentic.1-a.create-proposal <text>
+    D->>A: /agentic.1-a.create-plan <text>
     A->>M: create file/folder
     D-->>M: review
-    opt if proposal needs revision
-        loop until proposal meets expectation
-            D->>A: /agentic.1-b.revise-proposal <text>
-            A->>M: update proposal files
+    opt if plan needs refinement
+        loop until plan meets expectation
+            D->>A: /agentic.1-b.refine-plan <text>
+            A->>M: update plan files
             D-->>M: review
         end
     end
 
-    D->>A: /agentic.2-a.prototype [proposal]
+    D->>A: /agentic.2-a.build-app [plan]
     A->>M: implement mvp code
     D-->>M: check the result
-    opt if implementation needs refinement
+    opt if implementation needs iteration
         loop until met expectation
-            D->>A: /agentic.2-b.refine <text>
+            D->>A: /agentic.2-b.iterate-app <text>
             A->>M: implement more
             D-->>M: check the result
         end
     end
 
-    D->>A: /agentic.3.archive [proposal]
-    A->>M: update proposal and spec
+    D->>A: /agentic.3.archive [plan]
+    A->>M: update plan and spec
     D-->>M: validate the result
 
-    D->>A: /agentic.4.finalize
+    D->>A: /agentic.4.deploy
     A->>M: update docs and git commit
 ```
 
@@ -127,18 +127,18 @@ sequenceDiagram
     participant F as branch/feature
     actor A as AI
 
-    T->>A: /agentic.0.initiate
+    T->>A: /agentic.0.initiate [text]
     A->>M: init constitution/agents
     T-->>M: review
 
     loop all planned stories
-        T->>A: /agentic.1-a.create-proposal <text>
+        T->>A: /agentic.1-a.create-plan <text>
         A->>M: create file/folder
         T-->>M: review
-        opt if proposal needs revision
-            loop until proposal meets expectation
-                T->>A: /agentic.1-b.revise-proposal <text>
-                A->>M: update proposal files
+        opt if plan needs refinement
+            loop until plan meets expectation
+                T->>A: /agentic.1-b.refine-plan <text>
+                A->>M: update plan files
                 T-->>M: review
             end
         end
@@ -146,22 +146,22 @@ sequenceDiagram
     end
 
     D-->>F: switch to feature branch
-    D->>A: /agentic.2-a.prototype [proposal]
+    D->>A: /agentic.2-a.build-app [plan]
     A->>F: implement mvp code
     D-->>F: check the result
-    opt if implementation needs refinement
+    opt if implementation needs iteration
         loop until met expectation
-            D->>A: /agentic.2-b.refine <text>
+            D->>A: /agentic.2-b.iterate-app <text>
             A->>F: implement more
             D-->>F: check the result
         end
     end
 
-    D->>A: /agentic.3.archive [proposal]
-    A->>F: update proposal and spec
+    D->>A: /agentic.3.archive [plan]
+    A->>F: update plan and spec
     D-->>F: validate the result
 
-    D->>A: /agentic.4.finalize
+    D->>A: /agentic.4.deploy
     A->>F: update docs and git commit
     D-->>F: push to remote (github)
 ```

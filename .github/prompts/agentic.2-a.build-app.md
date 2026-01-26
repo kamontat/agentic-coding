@@ -1,36 +1,36 @@
-# Prototype Phase
+# Build App Phase
 
-Implement minimum viable code for a proposal.
+Implement minimum viable code for a plan.
 
 ## User Input
 
-The user may provide: `[proposal]` - the name of the proposal directory.
+The user may provide: `[plan]` - the name of the plan directory.
 
 ## Prerequisites
 
 Before proceeding, verify the following:
 
-1. If proposal name provided, verify it exists in `.agentic/changes/`
-2. If not provided, check available proposals in `.agentic/changes/`:
-   - If exactly one proposal exists, automatically select it
-   - If multiple proposals exist, list them and ask user to select one
-   - If no proposals exist, inform user and stop
-3. Do not proceed until a valid proposal is identified
+1. If plan name provided, verify it exists in `.agentic/changes/`
+2. If not provided, check available plans in `.agentic/changes/`:
+   - If exactly one plan exists, automatically select it
+   - If multiple plans exist, list them and ask user to select one
+   - If no plans exist, inform user and stop
+3. Do not proceed until a valid plan is identified
 
 ## Instructions
 
 1. **Read Context**
    - Read all memory files in `.agentic/memories/`
-   - Read the proposal from `.agentic/changes/<proposal>/`
+   - Read the plan from `.agentic/changes/<plan>/`
 
-2. **Understand Proposal Files**
+2. **Understand Plan Files**
    - `proposal.md` - Objective and acceptance criteria
    - `tasks.md` - Implementation steps
    - `tests.md` - Test plan
    - `specs.md` - Affected specifications
 
 3. **Implement Code**
-   - Implement minimum working code that satisfies the proposal
+   - Implement minimum working code that satisfies the plan
    - Create tests based on `tests.md`
 
 4. **Track Progress**
@@ -86,9 +86,9 @@ Mark tasks as complete in `tasks.md`:
 ## Rules
 
 - Follow existing code patterns in the repository
-- Write minimal code - only what's needed for the proposal
+- Write minimal code - only what's needed for the plan
 - Do not modify specs (that happens in archive phase)
-- Do not add features beyond the proposal scope
+- Do not add features beyond the plan scope
 - Do not refactor unrelated code
 - Ask questions if requirements are unclear
 - If a step is blocked, note why and continue with other steps

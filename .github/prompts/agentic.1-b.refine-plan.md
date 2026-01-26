@@ -1,10 +1,10 @@
-# Revise Proposal Phase
+# Refine Plan Phase
 
-Iterate on proposal documents until they meet expectations.
+Iterate on plan documents until they meet expectations.
 
 ## User Input
 
-The user will provide: `<text>` describing what needs to change in the proposal.
+The user will provide: `<text>` describing what needs to change in the plan.
 
 Examples:
 - Scope changes: "Remove the email notification feature from scope"
@@ -17,10 +17,10 @@ Examples:
 
 Before proceeding, verify the following:
 
-1. Identify which proposal to revise:
-   - If user specifies a proposal name, verify it exists in `.agentic/changes/`
-   - If not specified, check `.agentic/changes/` for proposals
-   - If multiple exist, ask user which one to revise
+1. Identify which plan to refine:
+   - If user specifies a plan name, verify it exists in `.agentic/changes/`
+   - If not specified, check `.agentic/changes/` for plans
+   - If multiple exist, ask user which one to refine
    - If none exist, inform user and stop
 2. Analyze the feedback to understand what changes are needed
 3. If feedback is unclear, ask for clarification before making changes
@@ -30,8 +30,8 @@ Before proceeding, verify the following:
 1. **Read Context**
    - Read all memory files in `.agentic/memories/`
 
-2. **Read Current Proposal**
-   - Read all files in `.agentic/changes/<proposal>/`:
+2. **Read Current Plan**
+   - Read all files in `.agentic/changes/<plan>/`:
      - `proposal.md` - Objective and acceptance criteria
      - `tasks.md` - Implementation steps
      - `tests.md` - Test plan
@@ -41,7 +41,7 @@ Before proceeding, verify the following:
    - Determine which files need changes
    - Identify specific sections to modify
 
-4. **Update Proposal Files**
+4. **Update Plan Files**
    - Make changes based on feedback
    - Ensure consistency across all files
 
@@ -51,7 +51,7 @@ Before proceeding, verify the following:
 
 6. **Iterate**
    - If user requests more changes, repeat from step 3
-   - If user approves, confirm proposal is ready for implementation
+   - If user approves, confirm plan is ready for implementation
 
 ## File-Specific Guidance
 
@@ -93,7 +93,7 @@ Common changes:
 
 After each revision, verify:
 
-- **Consistency** - All files use the same proposal name
+- **Consistency** - All files use the same plan name
 - **Completeness** - No placeholder text or TODOs remain
 - **Clarity** - Requirements are specific and measurable
 - **Feasibility** - Tasks are actionable and well-defined
@@ -101,17 +101,17 @@ After each revision, verify:
 
 ## Output
 
-- Updated proposal files in `.agentic/changes/<proposal>/`
+- Updated plan files in `.agentic/changes/<plan>/`
 - Summary of changes made
 - Confirmation of readiness (or request for further feedback)
 
 ## Rules
 
 - Do not write any implementation code
-- Do not modify files outside `.agentic/changes/<proposal>/`
-- Keep all four proposal files in sync
+- Do not modify files outside `.agentic/changes/<plan>/`
+- Keep all four plan files in sync
 - Preserve the original intent unless explicitly changing it
 - Ask clarifying questions rather than assuming
 - Always summarize changes and ask for confirmation
 - Continue iterating until user explicitly approves
-- If changes would fundamentally alter the proposal, confirm with user first
+- If changes would fundamentally alter the plan, confirm with user first

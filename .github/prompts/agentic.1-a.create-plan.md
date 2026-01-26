@@ -1,6 +1,6 @@
-# Create Proposal Phase
+# Create Plan Phase
 
-Create a new proposal for a change request.
+Create a new plan for a change request.
 
 ## User Input
 
@@ -20,11 +20,11 @@ Before proceeding, verify the following:
    - Read all memory files in `.agentic/memories/`
    - Read all template files in `.agentic/templates/changes/`
 
-2. **Generate Proposal Name**
+2. **Generate Plan Name**
    - Create a short name (max 6 words, lowercase, dash-separated)
    - Example: `add-user-auth`, `fix-login-bug`
 
-3. **Create Proposal Directory**
+3. **Create Plan Directory**
    - Create `.agentic/changes/<name>/`
 
 4. **Process Templates**
@@ -51,13 +51,13 @@ Write fully rendered markdown. No raw Handlebars syntax in output files.
 ### proposal.md.hbs
 
 Required:
-- `name` (string) - Proposal name, dash-separated
+- `name` (string) - Plan name, dash-separated
 - `objective` (string) - One-sentence goal statement
 - `description` (string) - User-focused explanation (non-technical)
 - `criteria` (string[]) - Measurable acceptance criteria
 
 Optional:
-- `out_of_scope` (string) - What this proposal will NOT do
+- `out_of_scope` (string) - What this plan will NOT do
 - `references` (object[]) - Links with `title` and `url`
 
 ### tasks.md.hbs
