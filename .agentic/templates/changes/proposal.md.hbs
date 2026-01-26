@@ -18,7 +18,8 @@
 
 {{out_of_scope}}
 
-## Related
+## References
 
-- Specs: {{#each specs}}[{{name}}](../../specs/{{slug}}/spec.md){{#unless @last}}, {{/unless}}{{/each}}
-- Issues: {{#each issues}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}
+{{#each references}}
+- [{{title}}]({{url}})
+{{/each}}

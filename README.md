@@ -1,4 +1,6 @@
-This is the document how to agentic coding.
+## Agentic Coding (AC)
+
+We are trying to create agentic-coding framework that just works.
 
 ## Constitution
 
