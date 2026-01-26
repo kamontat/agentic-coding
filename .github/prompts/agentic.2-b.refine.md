@@ -1,4 +1,4 @@
-# Refinement Phase
+# Refine Phase
 
 Iterate on the implementation based on feedback.
 

@@ -44,7 +44,11 @@ We are trying to create agentic-coding framework that just works.
 
 ## Workflow
 
-1. Use `agentic.1.proposal <text>` (called `Proposal phase`)
+0. Use `agentic.0.initiate` (called `Initiate phase`)
+    - analyze repository
+    - initiate constitution
+    - create AGENTS.md
+1. Use `agentic.1.propose <text>` (called `Propose phase`)
     - find short name for the proposal
     - create proposal directory based on user argument ( `.agentic/changes/<name>`)
     - filling necessary information by using changes template directory as base
@@ -53,7 +57,7 @@ We are trying to create agentic-coding framework that just works.
     - create minimum working code that match proposal
     - create unit-test and/or e2e-test (if applicable)
     - validate the result match expectation from proposal
-3. Use `agentic.2-b.refinement <text>` (called `Refinement phase`)
+3. Use `agentic.2-b.refine <text>` (called `Refine phase`)
     - update the code based on user argument
     - update the test based on user argument
     - update the proposal based on user argument
@@ -73,7 +77,11 @@ sequenceDiagram
     participant M as branch/main
     actor A as AI
 
-    D->>A: /agentic.1.proposal <text>
+    D->>A: /agentic.0.initiate
+    A->>M: init constitution/agents
+    D-->>M: review
+
+    D->>A: /agentic.1.propose <text>
     A->>M: create file/folder
     D-->>M: review
 
@@ -81,7 +89,7 @@ sequenceDiagram
     A->>M: implement mvp code
     D-->>M: check the result
     loop until met expectation
-        D->>A: /agentic.2-b.refinement <text>
+        D->>A: /agentic.2-b.refine <text>
         A->>M: implement more
         D-->>M: check the result
     end
@@ -90,7 +98,7 @@ sequenceDiagram
     A->>M: update proposal and spec
     D-->>M: validate the result
 
-    D->>A: /agentic.4.cleanup
+    D->>A: /agentic.4.finalize
     A->>M: update docs and git commit
 ```
 
@@ -104,8 +112,12 @@ sequenceDiagram
     participant F as branch/feature
     actor A as AI
 
+    T->>A: /agentic.0.initiate
+    A->>M: init constitution/agents
+    T-->>M: review
+
     loop all planned stories
-        T->>A: /agentic.1.proposal <text>
+        T->>A: /agentic.1.propose <text>
         A->>M: create file/folder
         destroy T
         T-->>M: review
@@ -116,7 +128,7 @@ sequenceDiagram
     A->>F: implement mvp code
     D-->>F: check the result
     loop until met expectation
-        D->>A: /agentic.2-b.refinement <text>
+        D->>A: /agentic.2-b.refine <text>
         A->>F: implement more
         D-->>F: check the result
     end
@@ -125,7 +137,7 @@ sequenceDiagram
     A->>F: update proposal and spec
     D-->>F: validate the result
 
-    D->>A: /agentic.4.cleanup
+    D->>A: /agentic.4.finalize
     A->>F: update docs and git commit
     D-->>F: push to remote (github)
 ```

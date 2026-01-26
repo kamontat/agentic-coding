@@ -28,11 +28,12 @@ This directory contains the agentic coding framework for AI-assisted development
 
 Use the following commands (GitHub Copilot slash commands):
 
-1. `/agentic.1.proposal <text>` - Create a new proposal
-2. `/agentic.2-a.prototype [proposal]` - Implement minimum viable code
-3. `/agentic.2-b.refinement <text>` - Iterate on the implementation
-4. `/agentic.3.archive` - Archive proposal and update specs
-5. `/agentic.4.finalize` - Update docs and commit
+1. `/agentic.0.initiate` - Initialize agentic coding framework
+2. `/agentic.1.propose <text>` - Create a new proposal
+3. `/agentic.2-a.prototype [proposal]` - Implement minimum viable code
+4. `/agentic.2-b.refine <text>` - Iterate on the implementation
+5. `/agentic.3.archive` - Archive proposal and update specs
+6. `/agentic.4.finalize` - Update docs and commit
 
 ## Conventions
 

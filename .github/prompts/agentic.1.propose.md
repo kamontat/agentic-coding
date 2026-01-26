@@ -1,4 +1,4 @@
-# Proposal Phase
+# Propose Phase
 
 Create a new proposal for a change request.
 
