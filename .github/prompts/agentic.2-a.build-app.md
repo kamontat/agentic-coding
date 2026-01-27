@@ -10,8 +10,8 @@ The user may provide: `[plan]` - the name of the plan directory.
 
 Before proceeding, verify the following:
 
-1. If plan name provided, verify it exists in `.agentic/changes/`
-2. If not provided, check available plans in `.agentic/changes/`:
+1. If plan name provided, verify it exists in `.agentic/plans/`
+2. If not provided, check available plans in `.agentic/plans/`:
    - If exactly one plan exists, automatically select it
    - If multiple plans exist, list them and ask user to select one
    - If no plans exist, inform user and stop
@@ -21,7 +21,7 @@ Before proceeding, verify the following:
 
 1. **Read Context**
    - Read all memory files in `.agentic/memories/`
-   - Read the plan from `.agentic/changes/<plan>/`
+   - Read the plan from `.agentic/plans/<plan>/`
 
 2. **Understand Plan Files**
    - `proposal.md` - Objective and acceptance criteria

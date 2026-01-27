@@ -26,7 +26,7 @@ Before proceeding, verify the following:
    - Read all memory files in `.agentic/memories/`
 
 2. **Identify Active Plan**
-   - Look in `.agentic/changes/` for plans with in-progress tasks (has `[x]` but not all complete)
+   - Look in `.agentic/plans/` for plans with in-progress tasks (has `[x]` but not all complete)
    - If multiple active plans, ask user which one
    - If none found, ask user to specify
 

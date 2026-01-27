@@ -19,7 +19,7 @@ A structured framework for AI-assisted software development. This framework enfo
 
 ### Plans vs Specs
 
-- **Plans** (in `changes/`): Temporary working documents for active development. Each plan has a proposal, tasks, tests, and affected specs. Plans are deleted after archiving.
+- **Plans** (in `plans/`): Temporary working documents for active development. Each plan has a proposal, tasks, tests, and affected specs. Plans are deleted after archiving.
 - **Specs** (in `specs/`): Permanent canonical specifications. These are the single source of truth for system requirements and behavior. Specs are updated based on completed plans.
 
 ### Key Principles
@@ -36,7 +36,7 @@ A structured framework for AI-assisted software development. This framework enfo
 
 ```
 .agentic/
-├── changes/                    # Active plans (temporary, deleted after archive)
+├── plans/                    # Active plans (temporary, deleted after archive)
 │   └── <plan-name>/            # One directory per plan
 │       ├── proposal.md         # Objective, description, acceptance criteria (non-technical)
 │       ├── tasks.md            # Implementation steps (technical)
@@ -53,7 +53,7 @@ A structured framework for AI-assisted software development. This framework enfo
 │   └── <name>.md               # Additional context files
 │
 ├── templates/                  # Handlebars templates
-│   ├── changes/                # Templates for plan files
+│   ├── plans/                # Templates for plan files
 │   │   ├── proposal.md.hbs
 │   │   ├── tasks.md.hbs
 │   │   ├── tests.md.hbs
@@ -163,21 +163,21 @@ flowchart TD
 **Purpose:** Create a structured plan for a change request.
 
 **Prerequisites:**
-- `.agentic/memories/` and `.agentic/templates/changes/` must exist
+- `.agentic/memories/` and `.agentic/templates/plans/` must exist
 - User input must be clear enough to understand scope
 
 **Actions:**
 1. Read all files in `.agentic/memories/`
-2. Read all templates in `.agentic/templates/changes/`
+2. Read all templates in `.agentic/templates/plans/`
 3. Generate plan name (max 6 words, dash-separated)
-4. Create `.agentic/changes/<name>/` directory
+4. Create `.agentic/plans/<name>/` directory
 5. Render templates to create plan files
 
 **Outputs:**
-- `.agentic/changes/<name>/proposal.md`
-- `.agentic/changes/<name>/tasks.md`
-- `.agentic/changes/<name>/tests.md`
-- `.agentic/changes/<name>/specs.md`
+- `.agentic/plans/<name>/proposal.md`
+- `.agentic/plans/<name>/tasks.md`
+- `.agentic/plans/<name>/tests.md`
+- `.agentic/plans/<name>/specs.md`
 
 **Rules:**
 - `proposal.md` is NON-TECHNICAL (what, not how)
@@ -196,7 +196,7 @@ flowchart TD
 **When to skip:** When the plan from 1a already meets expectations.
 
 **Prerequisites:**
-- Plan must exist in `.agentic/changes/`
+- Plan must exist in `.agentic/plans/`
 - User feedback must be clear
 
 **Actions:**
@@ -227,7 +227,7 @@ flowchart TD
 **Purpose:** Implement minimum viable code for a plan.
 
 **Prerequisites:**
-- Valid plan must exist in `.agentic/changes/`
+- Valid plan must exist in `.agentic/plans/`
 - If multiple plans exist, user must specify which one
 
 **Actions:**
@@ -472,7 +472,7 @@ Templates use Handlebars syntax (`.hbs` files). AI must render templates to plai
 
 ## File Purposes
 
-### Plan Files (in `changes/<name>/`)
+### Plan Files (in `plans/<name>/`)
 
 | File | Purpose | Technical? |
 |------|---------|------------|

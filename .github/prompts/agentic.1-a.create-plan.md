@@ -12,20 +12,20 @@ Before proceeding, verify the following:
 
 1. Analyze the user input to understand scope, intent, and constraints
 2. If the request is ambiguous or incomplete, ask clarifying questions
-3. Check that `.agentic/memories/` and `.agentic/templates/changes/` directories exist
+3. Check that `.agentic/memories/` and `.agentic/templates/plans/` directories exist
 
 ## Instructions
 
 1. **Read Context**
    - Read all memory files in `.agentic/memories/`
-   - Read all template files in `.agentic/templates/changes/`
+   - Read all template files in `.agentic/templates/plans/`
 
 2. **Generate Plan Name**
    - Create a short name (max 6 words, lowercase, dash-separated)
    - Example: `add-user-auth`, `fix-login-bug`
 
 3. **Create Plan Directory**
-   - Create `.agentic/changes/<name>/`
+   - Create `.agentic/plans/<name>/`
 
 4. **Process Templates**
    - Render each template and write output files:
@@ -96,10 +96,10 @@ Optional:
 
 ## Output
 
-- `.agentic/changes/<name>/proposal.md`
-- `.agentic/changes/<name>/tasks.md`
-- `.agentic/changes/<name>/tests.md`
-- `.agentic/changes/<name>/specs.md`
+- `.agentic/plans/<name>/proposal.md`
+- `.agentic/plans/<name>/tasks.md`
+- `.agentic/plans/<name>/tests.md`
+- `.agentic/plans/<name>/specs.md`
 
 ## Rules
 

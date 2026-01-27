@@ -6,16 +6,16 @@ We are trying to create agentic-coding framework that just works.
 
 - The repository must have git initiated
 - All documents should stay at `.agentic` directory
-- Changes is the requests to create/update/modify/delete anything from repository
-    - All Changes must have linked spec (even if spec is not existed yet)
+- Plans are requests to create/update/modify/delete anything from repository
+    - All plans must have linked spec (even if spec does not exist yet)
 - Specification is the single-source-of-truth of the user requirement
     - Example spec are `ui-design`, `techstack`, `parser-logic`, etc.
 
 ```
 /                         <- Called **Root directory**
   .agentic/               <- Called **Agentic directory**
-    changes/              <- Called **Changes directory**
-      <changes-name>/     <- Called **Plan directory**
+    plans/                <- Called **Plans directory**
+      <plan-name>/        <- Called **Plan directory**
         proposal.md       <- Show objective, and what need to changes (no technical)
         tasks.md          <- Show technical steps to implement the plan
         tests.md          <- Show how to test the changes once it implement
@@ -28,7 +28,7 @@ We are trying to create agentic-coding framework that just works.
       CONSTITUTION.md     <- Show set of rules must be always respect by AI
       <name>.md           <- Additional memory file when user ask to remember
     templates/            <- Called **Template directory**
-      changes/            <- Called **Changes template directory**
+      plans/            <- Called **Plans template directory**
         proposal.md.hbs   <- Proposal template
         tasks.md.hbs      <- Tasks template
         tests.md.hbs      <- Tests template
@@ -39,7 +39,7 @@ We are trying to create agentic-coding framework that just works.
     README.md             <- Show explaination and introduction to agentic-coding mode
 ```
 
-- `<changes-name>` should be short name (less than 6 word separated by dash)
+- `<plan-name>` should be short name (less than 6 words separated by dash)
 - `<spec-name>` should be short name (less than 4 word separated by dash)
 
 ## Workflow
@@ -50,8 +50,8 @@ We are trying to create agentic-coding framework that just works.
     - create AGENTS.md
 2. Use `agentic.1-a.create-plan <text>` (called `Create Plan phase`)
     - find short name for the plan
-    - create plan directory based on user argument (`.agentic/changes/<name>`)
-    - filling necessary information by using changes template directory as base
+    - create plan directory based on user argument (`.agentic/plans/<name>`)
+    - filling necessary information by using plans template directory as base
 3. Use `agentic.1-b.refine-plan <text>` (called `Refine Plan phase`) **[Optional]**
     - update plan files based on user feedback
     - iterate until plan meets expectations
@@ -70,7 +70,7 @@ We are trying to create agentic-coding framework that just works.
 6. Use `agentic.3.archive [plan]` (called `Archive phase`)
     - update affacted spec requirement (if applicable)
     - update affacted spec changelog
-    - delete the plan from change directory
+    - delete the plan from plans directory
 7. Use `agentic.4.deploy` (called `Deploy phase`)
     - update document (e.g. README.md, docs/)
     - read previous chat to create git commit

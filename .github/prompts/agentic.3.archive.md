@@ -10,7 +10,7 @@ The user may provide: `[plan]` - the name of the plan to archive.
 
 Before proceeding, verify the following:
 
-1. If plan name provided, verify it exists in `.agentic/changes/`
+1. If plan name provided, verify it exists in `.agentic/plans/`
 2. If not provided, list completed plans and ask user which one to archive
 3. Verify plan contains all required files:
    - `proposal.md`
@@ -27,7 +27,7 @@ Before proceeding, verify the following:
    - Read all spec templates in `.agentic/templates/specs/`
 
 2. **Identify Plan**
-   - Locate plan in `.agentic/changes/<plan>/`
+   - Locate plan in `.agentic/plans/<plan>/`
 
 3. **Verify Completion**
    - Check all criteria in Completion Verification section
@@ -43,7 +43,7 @@ Before proceeding, verify the following:
 
 7. **Confirm and Delete**
    - Ask for confirmation before deleting
-   - Delete the plan directory from `.agentic/changes/`
+   - Delete the plan directory from `.agentic/plans/`
 
 ## Completion Verification
 
@@ -120,7 +120,7 @@ Optional:
 
 - Updated spec files in `.agentic/specs/`
 - New spec directories if needed (with `spec.md` and `changelog.md`)
-- Deleted plan directory from `.agentic/changes/`
+- Deleted plan directory from `.agentic/plans/`
 
 ## Rules
 

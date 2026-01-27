@@ -51,7 +51,7 @@ The file must include:
   - `4.deploy` - Commit changes
 - **File Structure** - Purpose of `.agentic/` directory:
   - `memories/` - Long-term rules and context (CONSTITUTION)
-  - `changes/` - Active change requests (plans, tasks, specs, tests)
+  - `plans/` - Active plans (proposal, tasks, tests, specs)
   - `specs/` - System specifications and changelogs
   - `templates/` - Handlebars templates for generating artifacts
 - **Workflow** - Standard lifecycle:

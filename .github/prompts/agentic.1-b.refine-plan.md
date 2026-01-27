@@ -18,8 +18,8 @@ Examples:
 Before proceeding, verify the following:
 
 1. Identify which plan to refine:
-   - If user specifies a plan name, verify it exists in `.agentic/changes/`
-   - If not specified, check `.agentic/changes/` for plans
+   - If user specifies a plan name, verify it exists in `.agentic/plans/`
+   - If not specified, check `.agentic/plans/` for plans
    - If multiple exist, ask user which one to refine
    - If none exist, inform user and stop
 2. Analyze the feedback to understand what changes are needed
@@ -31,7 +31,7 @@ Before proceeding, verify the following:
    - Read all memory files in `.agentic/memories/`
 
 2. **Read Current Plan**
-   - Read all files in `.agentic/changes/<plan>/`:
+   - Read all files in `.agentic/plans/<plan>/`:
      - `proposal.md` - Objective and acceptance criteria
      - `tasks.md` - Implementation steps
      - `tests.md` - Test plan
@@ -101,14 +101,14 @@ After each revision, verify:
 
 ## Output
 
-- Updated plan files in `.agentic/changes/<plan>/`
+- Updated plan files in `.agentic/plans/<plan>/`
 - Summary of changes made
 - Confirmation of readiness (or request for further feedback)
 
 ## Rules
 
 - Do not write any implementation code
-- Do not modify files outside `.agentic/changes/<plan>/`
+- Do not modify files outside `.agentic/plans/<plan>/`
 - Keep all four plan files in sync
 - Preserve the original intent unless explicitly changing it
 - Ask clarifying questions rather than assuming
