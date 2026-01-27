@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.0](https://github.com/kamontat/agentic-coding/compare/v1.0.0...v1.1.0) (2026-01-27)
+
+
+### Features
+
+* add comprehensive installation and upgrade guides for the Agentic Coding Framework ([9f55d98](https://github.com/kamontat/agentic-coding/commit/9f55d985bafc111f485792f532d1e7e88243de56))
+
 ## 1.0.0 (2026-01-27)
 
 
