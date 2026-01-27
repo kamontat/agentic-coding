@@ -142,7 +142,6 @@ sequenceDiagram
                 T-->>M: review
             end
         end
-        destroy T
     end
 
     D-->>F: switch to feature branch
